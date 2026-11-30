@@ -21,9 +21,13 @@ ENTRY = (
 
 
 def check(text: str) -> None:
-    """The gate takes UTF-8 text of 1 to 199 characters, not only whitespace."""
+    """The gate takes UTF-8 text of 1 to 199 characters, not only whitespace,
+    and the task takes one line: a newline inside the text would split the
+    defense across lines, so refuse it here instead of at the gate."""
     if not text.strip():
         raise SystemExit("entry must not be only whitespace")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry must be a single line")
     if not 1 <= len(text) <= 199:
         raise SystemExit(f"entry is {len(text)} characters, gate needs 1-199")
 
